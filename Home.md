@@ -28,7 +28,7 @@ The packet starts and ends with the following (byte values written in hex)
 |3 | Command number (guess) ('01')|
 |4-7| unix timestamp (seconds since 1970) |
 |8 | ?separator? (00)|
-|9| ?(28)| 
+|9| unknown, seems oddly close to the number of bytes remaining in the data packet (28)| 
 |10-13| Software version "Master" '1.24'|
 |14-15| ? zero separator ?|
 |16-19|Software version "Slave" '1.02'|
