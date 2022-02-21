@@ -22,23 +22,26 @@ The packet starts and ends with the following (byte values written in hex)
 ```
 
 ### decoding
-Bytes 1-2 are the start indicator (7e 7e)
-Bytes 3-8 are unknown (01 62 0e fb 95 00 28) 
-Bytes 9-12 Software version "Master" '1.24'
-Bytes 13-14 ? zero separator ?
-Bytes 15-18 Software version "Slave" '1.02'
-Bytes 19-20 ? zero separator ?
-Bytes 21-24 Software version "Manager" '1.17'
-Bytes 25-26 ? zero separator ?
-Bytes ... Software version "afci" '' 
-Bytes 27-28 ? zero separator ?
+| Bytes | meaning |
+|-------|---------|
+|1-2| the start indicator (7e 7e)|
+|3-8| are unknown (01 62 0e fb 95 00 28)| 
+|9-12| Software version "Master" '1.24'|
+|13-14| ? zero separator ?|
+|15-18|Software version "Slave" '1.02'|
+|19-20 |? zero separator ?|
+|21-24 |Software version "Manager" '1.17'|
+|25-26| ? zero separator ?|
+|...| Software version "afci" '' |
+|27-28 |? zero separator ?|
 
 ## packet 06
 ### example 
 ```
                          7e 7e 06 62 0e fb 8b 00 15 48         ~~.b.....H
 0040   31 30 36 30 30 36 36 42 48 33 37 32 54 31 37 54   1060066BH372T17T
-0050   45 30 36 38 ae 3c e7 e7                           E068.<..```
+0050   45 30 36 38 ae 3c e7 e7                           E068.<..
+```
 
 ### decoding
 Bytes 1-2 are the start indicator (7e 7e)
