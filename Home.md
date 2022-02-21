@@ -45,6 +45,7 @@ The packet starts and ends with the following (byte values written in hex)
 
 ### decoding
 |Bytes|meaning|
+|-----|-------|
 |1-2 |the start indicator (7e 7e)|
 |3-8| unknown `06 62 0e fb 8b 00 15`|
 |9-14| the protocol version 'H10600' = H1.06.00|
