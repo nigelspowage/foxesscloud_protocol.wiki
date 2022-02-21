@@ -19,6 +19,7 @@ The packet starts and ends with the following (byte values written in hex)
 0040   2e 32 34 00 00 31 2e 30 32 00 00 31 2e 31 37 00   .24..1.02..1.17.
 0050   00 00 01 48 00 48 31 2d 33 2e 37 2d 45 20 20 20   ...H.H1-3.7-E   
 0060   20 20 20 20 20 0e 60 f7 2b e7 e7                       .`.+..
+```
 
 ### decoding
 Bytes 1-2 are the start indicator (7e 7e)
