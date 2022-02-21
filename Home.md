@@ -8,7 +8,9 @@ Below is a list of the packets I have seen and an explanation of the contents.
 
 ## general packet structure
 The packet starts and ends with the following (byte values written in hex) 
-``` 7e 7e ... e7 e7'''
+```
+7e 7e ... e7 e7
+'''
 
 ## packet 01
 ### example
