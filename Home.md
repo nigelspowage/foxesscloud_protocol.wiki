@@ -44,11 +44,12 @@ The packet starts and ends with the following (byte values written in hex)
 ```
 
 ### decoding
-Bytes 1-2 are the start indicator (7e 7e)
-Bytes 3-8 are unknown `06 62 0e fb 8b 00 15`
-Bytes 9-14 are the protocol version 'H10600' = H1.06.00
-Bytes 15-30 are the inverter serial number '66BH372T17TE068'
-Bytes 31-32 are unknown `ae 3c`
-Bytes 33-34 are the end indicator (e7 e7)
+|Bytes|meaning|
+|1-2 |the start indicator (7e 7e)|
+|3-8| unknown `06 62 0e fb 8b 00 15`|
+|9-14| the protocol version 'H10600' = H1.06.00|
+|15-30| the inverter serial number '66BH372T17TE068'|
+|31-32| unknown `ae 3c`|
+|33-34| the end indicator (e7 e7)|
 
 
