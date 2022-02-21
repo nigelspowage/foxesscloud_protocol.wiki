@@ -25,15 +25,22 @@ The packet starts and ends with the following (byte values written in hex)
 | Bytes | meaning |
 |-------|---------|
 |1-2| the start indicator (7e 7e)|
-|3-8| are unknown (01 62 0e fb 95 00 28)| 
-|9-12| Software version "Master" '1.24'|
-|13-14| ? zero separator ?|
-|15-18|Software version "Slave" '1.02'|
-|19-20 |? zero separator ?|
-|21-24 |Software version "Manager" '1.17'|
-|25-26| ? zero separator ?|
+|3 | Command number (guess) ('01')|
+|4-7| timestamp ? the lower two bytes changed between messages (62 0e fb 95)|
+|8 | ?separator? (00)|
+|9| ?(28)| 
+|10-13| Software version "Master" '1.24'|
+|14-15| ? zero separator ?|
+|16-19|Software version "Slave" '1.02'|
+|20-21 |? zero separator ?|
+|22-25 |Software version "Manager" '1.17'|
+|26-27| ? zero separator ?|
 |...| Software version "afci" '' |
-|27-28 |? zero separator ?|
+|28-29 |? zero separator ?|
+|30-39 | inverter model 'H.H1-3.7-E'|
+|40-47| spaces|
+|48-51 | unknown (0e 60 f7 2b)|
+|52-53 | end indicator (e7 e7)|
 
 ## packet 06
 ### example 
