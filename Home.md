@@ -47,8 +47,55 @@ Within the boundary markers there appears to be a header and body as follows:
 ## packet 02
 ### example
 ```
-
+0000   7e 7e 02 62 0e f5 a7 00 e2 05 1d 00 01 00 10 00   ~~.b............
+0010   25 00 00 00 00 04 0b 00 00 00 00 09 62 00 06 ff   %...........b...
+0020   f2 13 81 00 00 00 00 00 00 00 00 01 96 01 82 00   ................
+0030   00 00 c0 01 1b 00 00 01 e4 00 00 00 91 00 00 00   ................
+0040   7f 00 00 00 01 00 00 07 2a 00 00 01 82 00 00 00   ........*.......
+0050   75 00 00 08 38 04 17 00 00 00 13 00 67 00 87 04   u...8.......g...
+0060   90 03 20 00 aa 01 db 00 7b 00 72 00 21 00 21 0c   .. .....{.r.!.!.
+0070   c8 0c be 03 02 00 03 00 00 68 1a 00 0a 00 01 00   .........h......
+0080   00 00 01 00 00 00 52 01 07 10 15 20 15 00 00 00   ......R.... ....
+0090   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+00a0   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+00b0   00 00 00 00 00 00 00 00 00 00 02 00 00 00 01 00   ................
+00c0   01 00 00 00 d2 00 00 00 00 00 00 00 03 00 00 ff   ................
+00d0   ef 02 03 0e 60 f1 a0 02 02 01 c9 01 67 00 20 00   ....`.......g. .
+00e0   e5 00 04 00 00 00 00 00 00 00 00 68 f0 e7 e7      ...........h...
 ```
+### Decoding
+It appears to be null separated binary values. I suspect this is the main block of statistics. I shall attempt to match them to likely similar values that my inverter was reporting at this time.
+|value number|hex values in my capture|meaning|
+|------------|------------------------|-------|
+|1 | 05 1d | |
+|2 | 01 | |
+|3 | 10 | |
+|4 | 25 | |
+|5-7 | | missing |
+|8 | 04 0b | |
+|9-11 | | missing |
+|12| 09 62 | |
+|13| 06 ff f2 13 81 | |
+|14| | missing |
+|15-20| | missing |
+|21|01 96 01 82| |
+|22| | missing |
+|23| | missing |
+|24| c0 01 1b | |
+|25| | missing |
+|26| 01 e4 | |
+|27-28|| missing |
+|29| 91 | |
+|30-31| | missing |
+|32|7f||
+|33-34| | missing|
+|35|01| |
+|36 | | missing |
+|37| 07 2a |
+|38| | missing |
+|39| 01 82 | |
+|40-41| | missing |
+|42| 75 | |
 
 ## packet 03
 ### example
@@ -72,6 +119,7 @@ It appears to contain 3 serial numbers:
 - 67BBHV1017AG345
 - 602H262019WB108
 - 602H262019JA058
+
 I have yet to match these to any of the equipment I own.
 
 
