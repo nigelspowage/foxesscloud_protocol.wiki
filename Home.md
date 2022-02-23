@@ -6,12 +6,20 @@ Aside from the standard TCP keep-alive and Ack, data is sent from the inverters 
 
 Below is a list of the packets I have seen and an explanation of the contents.
 
-## general packet structure
+# general packet structure
 The packet starts and ends with the following (byte values written in hex) 
 ```
 7e 7e ... e7 e7
 ```
+Within the boundary markers there appears to be a header and body as follows:
+- 1 byte packet identifier
+- 4 byte timestamp (unix seconds since 1970)
+- 1 byte separator (0x00)
+- 1 byte body length
+- body as specified by the packet identifier
+- 2 bytes (probably a checksum)
 
+# Body analysis
 ## packet 01
 ### example
 ```
@@ -24,23 +32,17 @@ The packet starts and ends with the following (byte values written in hex)
 ### decoding
 | Bytes | meaning |
 |-------|---------|
-|1-2| the start indicator (7e 7e)|
-|3 | Command number (guess) ('01')|
-|4-7| unix timestamp (seconds since 1970) |
-|8 | ?separator? (00)|
-|9| unknown, seems oddly close to the number of bytes remaining in the data packet (28)| 
-|10-13| Software version "Master" '1.24'|
-|14-15| ? zero separator ?|
-|16-19|Software version "Slave" '1.02'|
-|20-21 |? zero separator ?|
-|22-25 |Software version "Manager" '1.17'|
-|26-27| ? zero separator ?|
-|...| Software version "afci" '' |
-|28-29 |? zero separator ?|
-|30-39 | inverter model 'H.H1-3.7-E'|
-|40-47| spaces|
-|48-51 | unknown (0e 60 f7 2b)|
-|52-53 | end indicator (e7 e7)|
+|0-3| Software version "Master" '1.24'|
+|4-5| ? zero separator ?|
+|6-9|Software version "Slave" '1.02'|
+|10-11 |? zero separator ?|
+|12-15 |Software version "Manager" '1.17'|
+|16-17| ? zero separator ?|
+|...| Software version "afci" '' (no bytes long in my example) |
+|18-19 |? zero separator ?|
+|20-29 | inverter model 'H.H1-3.7-E'|
+|30-37| spaces|
+|38-39 | unknown (0e 60) |
 
 ## packet 06
 ### example 
@@ -53,11 +55,7 @@ The packet starts and ends with the following (byte values written in hex)
 ### decoding
 |Bytes|meaning|
 |-----|-------|
-|1-2 |the start indicator (7e 7e)|
-|3-8| unknown `06 62 0e fb 8b 00 15`|
-|9-14| the protocol version 'H10600' = H1.06.00|
-|15-30| the inverter serial number '66BH372T17TE068'|
-|31-32| unknown `ae 3c`|
-|33-34| the end indicator (e7 e7)|
+|0-5| the protocol version 'H10600' = H1.06.00|
+|6-21| the inverter serial number '66BH372T17TE068'|
 
 
