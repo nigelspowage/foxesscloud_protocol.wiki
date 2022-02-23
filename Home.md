@@ -13,7 +13,7 @@ The packet starts and ends with the following (byte values written in hex)
 ```
 Within the boundary markers there appears to be a header and body as follows:
 - 1 byte packet identifier
-- 4 byte timestamp (unix seconds since 1970)
+- 4 byte timestamp (unix seconds since 1970) offset by -9 hours
 - 1 byte separator (0x00)
 - 1 byte body length
 - body as specified by the packet identifier
