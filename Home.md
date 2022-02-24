@@ -150,6 +150,8 @@ It appears to be null separated binary values. I suspect this is the main block 
 00c0   00 00 00 00 00 00 9c 69 e7 e7                     .......i..
 
 ```
+### frequency 
+Approximately every 304 seconds.
 ### Decoding
 Unknown.
 
@@ -168,7 +170,8 @@ I have yet to match these to any of the equipment I own.
 0040   31 30 36 30 30 36 36 42 48 33 37 32 54 31 37 54   1060066BH372T17T
 0050   45 30 36 38 ae 3c e7 e7                           E068.<..
 ```
-
+### frequency
+approximately every 30 seconds
 ### decoding
 |Bytes|meaning|
 |-----|-------|
