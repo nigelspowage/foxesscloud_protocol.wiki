@@ -28,7 +28,8 @@ Within the boundary markers there appears to be a header and body as follows:
 0050   00 00 01 48 00 48 31 2d 33 2e 37 2d 45 20 20 20   ...H.H1-3.7-E   
 0060   20 20 20 20 20 0e 60 f7 2b e7 e7                       .`.+..
 ```
-
+### frequency
+This appears to be sent every 304 seconds.
 ### decoding
 | Bytes | meaning |
 |-------|---------|
@@ -63,6 +64,8 @@ Within the boundary markers there appears to be a header and body as follows:
 00d0   ef 02 03 0e 60 f1 a0 02 02 01 c9 01 67 00 20 00   ....`.......g. .
 00e0   e5 00 04 00 00 00 00 00 00 00 00 68 f0 e7 e7      ...........h...
 ```
+### frequency
+approximately every 304 seconds, ocaisionally every 608
 ### Decoding
 It appears to be null separated binary values. I suspect this is the main block of statistics. I shall attempt to match them to likely similar values that my inverter was reporting at this time.
 |value number|hex values in my capture|meaning|
